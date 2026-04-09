@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RANVEER | OFFICIAL</title>
+    <style>
+        :root {
+            --neon: #00f2ff;
+            --glass: rgba(5, 5, 5, 0.9); 
+            --border: rgba(255, 255, 255, 0.1);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Orbitron', sans-serif; }
+
+        body {
+            background: #000;
+            color: white;
+            overflow: hidden;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* BG VIDEO - Forced to back */
+        #video-bg {
+            position: fixed;
+            inset: 0;
+            z-index: -2;
+            object-fit: cover;
+            width: 100%;
+            height: 100%;
+            filter: brightness(0.4) contrast(1.1);
+            background: #000; /* Backup if video fails */
+        }
+
+        .overlay {
+            position: fixed;
+            inset: 0;
+            background: radial-gradient(circle, transparent 0%, #000 150%);
+            z-index: -1;
+        }
+
+        /* --- STABLE LOADER --- */
+        #loader {
+            position: fixed;
+            inset: 0;
+            background: #000;
+            z-index: 100;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .bar-container { width: 180px; height: 2px; background: rgba(255,255,255,0.1); margin: 20px 0; }
+        .bar-fill { width: 0%; height: 100%; background: var(--neon); box-shadow: 0 0 10px var(--neon); transition: width 0.3s; }
+
+        #enter-btn {
+            display: none;
+            color: #000;
+            border: none;
+            padding: 12px 35px;
+            background: var(--neon);
+            letter-spacing: 3px;
+            font-weight: 900;
+            cursor: pointer;
+            box-shadow: 0 0 20px var(--neon);
+        }
+
+        /* --- PROFILE CARD --- */
+        #profile-wrapper {
+            display: none; /* Hidden until button click */
+            opacity: 0;
+            transition: opacity 1s ease;
+        }
+
+        .card {
+            width: 340px;
+            background: var(--glass);
+            backdrop-filter: blur(15px); 
+            -webkit-backdrop-filter: blur(15px);
+            border-radius: 20px;
+            padding: 40px 20px;
+            border: 1px solid var(--border);
+            text-align: center;
+            box-shadow: 0 10px 50px #000;
+        }
+
+        #pfp-container {
+            width: 110px;
+            height: 110px;
+            margin: 0 auto 20px;
+            border-radius: 15px;
+            overflow: hidden;
+            border: 1px solid var(--border);
+        }
+
+        .pfp-img { width: 100%; height: 100%; object-fit: cover; }
+
+        h1 { 
+            font-size: 2.1rem; 
+            letter-spacing: 5px; 
+            color: #fff; 
+            text-shadow: 0 0 10px #fff, 0 0 20px var(--neon); 
+        }
+
+        #role-text {
+            font-size: 0.75rem;
+            font-weight: 700;
+            color: var(--neon);
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            text-shadow: 0 0 8px var(--neon);
+            min-height: 45px;
+            margin: 15px 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .divider { height: 1px; width: 40%; background: var(--border); margin: 0 auto 15px; }
+        
+        #thought-text {
+            font-size: 0.7rem;
+            color: #777;
+            font-style: italic;
+            min-height: 40px;
+            transition: opacity 0.5s;
+        }
+
+        .dc-btn {
+            margin-top: 25px;
+            background: transparent;
+            color: #fff;
+            padding: 12px 25px;
+            border: 1px solid var(--neon);
+            text-decoration: none;
+            display: inline-block;
+            font-size: 0.75rem;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+        .dc-btn:active { background: var(--neon); color: #000; }
+
+    </style>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <video id="video-bg" autoplay muted loop playsinline>
+        <source src="BG.mp4" type="video/mp4">
+    </video>
+    <div class="overlay"></div>
+    <audio id="bg-music" loop><source src="BAIRAN.mp3" type="audio/mpeg"></audio>
+
+    <div id="loader">
+        <h2 style="letter-spacing: 5px; font-size: 0.8rem;">LOADING ASSETS</h2>
+        <div class="bar-container"><div class="bar-fill" id="progress"></div></div>
+        <button id="enter-btn" onclick="start()">ACCESS PROFILE</button>
+    </div>
+
+    <div id="profile-wrapper">
+        <div class="card">
+            <div id="pfp-container"><img src="IMG.jpg" class="pfp-img"></div>
+            <h1>RANVEER</h1>
+            <div style="font-size: 0.5rem; color: #444; margin-bottom: 10px; letter-spacing: 5px;">UID: 0001</div>
+            
+            <div id="role-text">INITIALIZING...</div>
+            <div class="divider"></div>
+            <div id="thought-text">"Stay low, move fast."</div>
+
+            <a href="https://discord.com/users/1384433304195039313" class="dc-btn">
+                LAUNCH DISCORD
+            </a>
+        </div>
+    </div>
+
+    <script>
+        const roles = ["LEADER OF TAMBOV OCG SERVER 2", "DEPUTY OF SIS SERVER 4", "DEPUTY OF YH SERVER 6", "RANK 8 OF AH SERVER 4", "RANK 8 OF APD SERVER 4", "SOON : AH SENIOR STAFF"];
+        const thoughts = ["Real kings don't seek attention.", "Success is the best revenge.", "Loyalty is rare.", "The goal is to be rich, not to look rich."];
+
+        // 1. Loading Logic
+        let w = 0;
+        const bar = document.getElementById('progress');
+        const timer = setInterval(() => {
+            w += 10; // Faster loading
+            bar.style.width = w + '%';
+            if(w >= 100) {
+                clearInterval(timer);
+                document.getElementById('enter-btn').style.display = 'block';
+            }
+        }, 100);
+
+        function start() {
+            // 2. Audio Fix: Load and Play on interaction
+            const music = document.getElementById('bg-music');
+            music.load();
+            music.play().catch(e => console.log("Music blocked"));
+
+            // 3. Reveal Logic
+            document.getElementById('loader').style.display = 'none';
+            const wrapper = document.getElementById('profile-wrapper');
+            wrapper.style.display = 'block';
+            setTimeout(() => { wrapper.style.opacity = '1'; }, 10);
+
+            // 4. Content Cycles
+            let rI = 0;
+            setInterval(() => {
+                const el = document.getElementById('role-text');
+                el.style.opacity = 0;
+                setTimeout(() => { el.innerText = roles[rI]; el.style.opacity = 1; rI = (rI + 1) % roles.length; }, 500);
+            }, 3000);
+
+            let tI = 0;
+            setInterval(() => {
+                const el = document.getElementById('thought-text');
+                el.style.opacity = 0;
+                setTimeout(() => { el.innerText = `"${thoughts[tI]}"`; el.style.opacity = 1; tI = (tI + 1) % thoughts.length; }, 5000);
+            }, 6000);
+        }
+    </script>
+</body>
+</html>
